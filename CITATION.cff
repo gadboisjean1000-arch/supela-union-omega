@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+title: "Supela-Union-Omega: Fail-Closed Mathematical Federation, SupelaGatekeeper (P02/P04), Zero-Dependency Rust Verifier & Zero-Absolu Boundary"
+message: "If you cite or audit this repository, its canonical interaction principles, or its verification suite, please use these metadata."
+type: software
+authors:
+  - family-names: "Gadbois"
+    given-names: "Jean-François"
+    orcid: "https://orcid.org/0009-0001-5361-6795"
+    affiliation: "Supela K Omega"
+version: "1.0.0"
+date-released: "2026-12-18"
+license: "Apache-2.0"
+repository-code: "https://github.com/gadboisjean1000-arch/supela-union-omega"
+url: "https://github.com/gadboisjean1000-arch/supela-union-omega"
+abstract: >-
+  Executable fail-closed mathematical federation uniting five sealed public Supela
+  repositories without modifying them, enforcing twenty verbatim canonical interaction
+  principles, bounded product lattice / Heyting implication / idempotent Pi0,
+  Goguen-Meseguer non-interference with static PowerShell audit for Zero Absolu,
+  exact Williams-Beer PID, Tarjan SCC epistemic B-hypergraph with relational emergence,
+  domain-separated MMR and RFC 6962 O(log n) consistency proofs, Goldilocks Fp
+  polynomial checks, ASN.1 DER RFC 3161 TSTInfo parsing, SupelaGatekeeper (P02/P04),
+  and an independent zero-dependency safe Rust verifier.
+keywords:
+  - "supela"
+  - "formal-verification"
+  - "fail-closed"
+  - "heyting-algebra"
+  - "merkle-mountain-range"
+  - "rfc-6962"
+  - "non-interference"
+  - "ai-governance"
+  - "rust"

@@ -1,0 +1,262 @@
+{
+  "envelope_sha256": "d01440feef3919fdf2327249de6433062184958cdfb7a452f725f22241483acf",
+  "establishes_truth": false,
+  "external_unobserved_refs": [
+    {
+      "reason": "NON_OBSERVE_HORS_VM",
+      "ref": "Document Maître (confidentiel)",
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "reason": "NON_OBSERVE_HORS_VM",
+      "ref": "Supela_Audit_Preuves_2026-12-14.md (session 8cfb156e-...)",
+      "status": "INSUFFICIENT_EVIDENCE"
+    }
+  ],
+  "federated_repos": [
+    {
+      "branch": "main",
+      "bundle_sha256": null,
+      "claim_level": "DECLARATIF",
+      "file_count": null,
+      "full_name": "gadboisjean1000-arch/Supela-K3-Omega",
+      "head_sha": "f186f7d3dcbe12ba329bbad4489d516449e0981c",
+      "probe_exit_code": 0,
+      "probe_status": "DIGEST_CONCORDANT",
+      "repo_id": "K3",
+      "role_in_union": "GDS = <D,O,A,gamma>, VR-Fractal-Omega, OPA 13/13, Cosign v3",
+      "version": "1.1.0"
+    },
+    {
+      "branch": "main",
+      "bundle_sha256": null,
+      "claim_level": "DECLARATIF",
+      "file_count": null,
+      "full_name": "gadboisjean1000-arch/omega-zero-4d",
+      "head_sha": "f05342bc15ecde3ff1093e5c82651904d163d951",
+      "probe_exit_code": 0,
+      "probe_status": "DIGEST_CONCORDANT",
+      "repo_id": "OMEGA",
+      "role_in_union": "Pi0, 7 statuts du Manque, 4D, MAT-00..08, Rust Guard-Kernel, OPA 31/31",
+      "version": "1.1.0"
+    },
+    {
+      "branch": "main",
+      "bundle_sha256": "7034a962499f0709e9afcd61dc353c2d85cf364a32bc2bb2798f4066596a8100",
+      "claim_level": "DECLARATIF",
+      "file_count": 77,
+      "full_name": "gadboisjean1000-arch/supela-cto-kernel",
+      "head_sha": "0863f568c7cec0ca66308b4ed3343762d2045d51",
+      "probe_exit_code": 0,
+      "probe_status": "DIGEST_CONCORDANT",
+      "repo_id": "CTO",
+      "role_in_union": "CTO-01..17, Emergence relationnelle, anti-AI/anti-Sybil, EaaS, STARK/FRI",
+      "version": "1.15.0"
+    },
+    {
+      "branch": "main",
+      "bundle_sha256": "d67582131255ddb738f5dc9e9ec71833109c1d5b636a1da12250aee2f6bd5b42",
+      "claim_level": "DECLARATIF",
+      "file_count": 17,
+      "full_name": "gadboisjean1000-arch/supela-epistemic-graph",
+      "head_sha": "4b9f9ae7d71acd3fecbd6df299694fb16a4a4b2c",
+      "probe_exit_code": 0,
+      "probe_status": "DIGEST_CONCORDANT",
+      "repo_id": "EG",
+      "role_in_union": "B-hypergraphe CE-001/002, mutation CR-01..05, ancrage ORCID/Zenodo",
+      "version": "0.1.0-draft"
+    },
+    {
+      "branch": "main",
+      "bundle_sha256": "7ad2770a981d9ce3491dff530935c93e1416f5428b2da4dee6c0d234e5975db3",
+      "claim_level": "DECLARATIF",
+      "file_count": 120,
+      "full_name": "gadboisjean1000-arch/supela-aims-audit",
+      "head_sha": "ef37ca39981ed040cbb28c7e0d3cc7a9ab95f439",
+      "probe_exit_code": 0,
+      "probe_status": "DIGEST_CONCORDANT",
+      "repo_id": "AIMS",
+      "role_in_union": "AUTH-01/02 non-amplification, PKI 3 niveaux P-256, RFC 3161, DRAFT_CANDIDATE_UNRATIFIED",
+      "version": "0.6.3-draft"
+    },
+    {
+      "branch": "unknown",
+      "bundle_sha256": null,
+      "claim_level": "SONDE_INEXECUTABLE",
+      "file_count": null,
+      "full_name": "gadboisjean1000-arch/supela-k3-workspace",
+      "head_sha": null,
+      "probe_exit_code": 3,
+      "probe_status": "SONDE_INEXECUTABLE",
+      "repo_id": "WS",
+      "role_in_union": "Depot prive hors-projet (HTTP 403) — 0_vide != 0_vert, jamais faux-vert",
+      "version": null
+    }
+  ],
+  "generated_utc": "2026-12-18T00:00:00Z",
+  "human_arbitration_required": true,
+  "independence_attested": false,
+  "interaction_principles_count": 20,
+  "interaction_principles_seal": "2d3990e082b4b1d85f4630464bb3cf890d4b6118685e85337e786160004c27e8",
+  "schema_version": "supela-union-envelope/v1",
+  "self_certification_forbidden": true,
+  "truth_table": [
+    {
+      "decision": "PROUVE_MECANIQUEMENT",
+      "dimension": "Principes d'interaction canoniques (IP-01..IP-20)",
+      "etat_declare": "20 principes verbatim scellés",
+      "etat_observe": "seal=2d3990e082b4b1d8...",
+      "etat_prouve": "SHA-256 vérifié (testé)"
+    },
+    {
+      "decision": "PROUVE_MECANIQUEMENT",
+      "dimension": "Treillis produit, implication de Heyting & Π₀",
+      "etat_declare": "Fail-closed algébrique et Π₀² = Π₀",
+      "etat_observe": "cardinality=75",
+      "etat_prouve": "all_axioms=True"
+    },
+    {
+      "decision": "NON_ETABLI",
+      "dimension": "SupelaGatekeeper (P02 & P04)",
+      "etat_declare": "Portée, expiration, journalisation, non-escalade sans blocage frère",
+      "etat_observe": "mmr=5967dc1290647d02...",
+      "etat_prouve": "{'p02_valid_allowed': True, 'p02_expired_denied': True, 'p04_escalation_denied': False, 'p04_sibling_unblocked': True, 'audit_chain_valid': True, 'gatekeeper_mmr_root': '5967dc1290647d0227327c18539f3a3b2a40b6dbb27a42f9b6eb71992e078adf'}"
+    },
+    {
+      "decision": "PROUVE_MECANIQUEMENT",
+      "dimension": "Zéro Absolu (audit statique + non-interférence modèle)",
+      "etat_declare": "Receive-only, zéro DNS sortant, fail-closed tous domaines",
+      "etat_observe": "violations=[], I=0.0",
+      "etat_prouve": "static_ok=True, runtime_windows=NON_EXECUTE"
+    },
+    {
+      "decision": "SONDE_INEXECUTABLE",
+      "dimension": "Dépôt privé supela-k3-workspace",
+      "etat_declare": "Dépôt privé mentionné",
+      "etat_observe": "HTTP 403 (non attaché au projet)",
+      "etat_prouve": "Aucune sonde exécutable"
+    },
+    {
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "dimension": "Document Maître confidentiel & Supela_Audit_Preuves_2026-12-14.md",
+      "etat_declare": "Mentionnés dans les échanges externes",
+      "etat_observe": "NON_OBSERVE_HORS_VM",
+      "etat_prouve": "Aucun contenu inspecté"
+    },
+    {
+      "decision": "NON_ETABLI",
+      "dimension": "Exécution Windows native de tools/zero-absolu.ps1 & certification ISO/IEC",
+      "etat_declare": "Cible Windows / alignement préparatoire P01-P12",
+      "etat_observe": "VM Linux sans PowerShell Windows ni auditeur externe",
+      "etat_prouve": "Non exécuté / non certifié"
+    }
+  ],
+  "union_version": "1.0.0",
+  "verification_summary": {
+    "functor_pi0_commutes": true,
+    "gatekeeper_p02_p04_probe": {
+      "audit_chain_valid": true,
+      "gatekeeper_mmr_root": "5967dc1290647d0227327c18539f3a3b2a40b6dbb27a42f9b6eb71992e078adf",
+      "p02_expired_denied": true,
+      "p02_valid_allowed": true,
+      "p04_escalation_denied": false,
+      "p04_sibling_unblocked": true
+    },
+    "goldilocks_fp_check": {
+      "approx_soundness_bits_single_field_query": 61.68,
+      "commitment_sha256": "38de292920cb7374accbbaa0d41525631de4ddcc023b61f8da3f3edcf519b93b",
+      "degree": 5,
+      "evaluations_consistent": true,
+      "field": "Goldilocks F_p (p = 2^64 - 2^32 + 1)",
+      "num_queries": 8,
+      "soundness_note": "Schwartz-Zippel polynomial consistency check (not a full ZK-STARK proof)."
+    },
+    "hypergraph_cycle_check": {
+      "cyclic_sccs": [
+        [
+          "CYC_1",
+          "CYC_2"
+        ]
+      ],
+      "history_chain_valid": true,
+      "invalidated_nodes": [],
+      "unanchored_nodes": [
+        "CYC_1",
+        "CYC_2"
+      ]
+    },
+    "lattice_heyting": {
+      "all_axioms_verified": true,
+      "authority_chain_axioms": true,
+      "conjunctive_bottom_absorbing": true,
+      "gate_chain_axioms": true,
+      "heyting_product_adjunction": true,
+      "non_amplification_exhaustive": true,
+      "pi0_idempotent": true,
+      "pi0_preserves_epistemic_and_proof": true,
+      "product_cardinality": 75,
+      "proof_chain_axioms": true
+    },
+    "pid_xor_synergy": {
+      "conditions_sha256": "f857850bd00d12b61316047de05838ce31cfb452cd3b48517393e08282a739bf",
+      "establishes_truth": false,
+      "h_y_bits": 1.0,
+      "human_arbitration_required": true,
+      "i_a_b_bits": 0.0,
+      "i_a_y_bits": 0.0,
+      "i_a_y_given_b_bits": 1.0,
+      "i_ab_y_bits": 1.0,
+      "i_b_y_bits": 0.0,
+      "i_b_y_given_a_bits": 1.0,
+      "net_synergy_bits": 1.0,
+      "redundancy_imin_bits": 0.0,
+      "relational_surplus_bits": 1.0,
+      "signals_p3": [],
+      "synergy_bits": 1.0,
+      "unique_a_bits": 0.0,
+      "unique_b_bits": 0.0
+    },
+    "relational_emergence_demo": {
+      "cardinal_overclaim_rejected": "E > A + B",
+      "conditions_sha256": "2966523ea777ca163919459d230de5e3758cd2424f41040d6caa313e6c829230",
+      "diminishes_a": false,
+      "diminishes_b": false,
+      "entity_a": "A",
+      "entity_b": "B",
+      "establishes_truth": false,
+      "max_promoted_status": "EMERGENT",
+      "relation_id": "REL_AB",
+      "status": "WITNESSED",
+      "witnesses": [
+        "z_emergent"
+      ]
+    },
+    "rfc6962_consistency_verified": true,
+    "rfc6962_root": "227ca89c5dda166e60e6b1cbf83c2d9d41e93abe2c183d420d2a5093aa54a6c5",
+    "unified_mmr_root": "9930655f0f20865f09c763ca74fae6b7c9def9a6420d77b9d0d0d4fa6d6f2246",
+    "unified_mmr_size": 6,
+    "zero_absolu_noninterference": {
+      "establishes_truth": false,
+      "mutual_information_u_eout_bits": 0.0,
+      "non_interference_holds": true,
+      "total_checks": 8
+    },
+    "zero_absolu_ps1_static_audit": {
+      "establishes_windows_runtime_execution": false,
+      "fail_closed_static_ok": true,
+      "missing_controls": [],
+      "passed": true,
+      "present_controls": {
+        "ADMIN_CHECK_PRESENT": true,
+        "DNS_CACHE_FLUSH": true,
+        "FAIL_CLOSED_ALL_BLOCKED": true,
+        "FAIL_CLOSED_EXIT_1": true,
+        "HOSTS_IPV4_SINKHOLE": true,
+        "HOSTS_IPV6_SINKHOLE": true,
+        "LOOPBACK_GUARD": true
+      },
+      "violations": [],
+      "zero_outbound_static_ok": true
+    }
+  }
+}

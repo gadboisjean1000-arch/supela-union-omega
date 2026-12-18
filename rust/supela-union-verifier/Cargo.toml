@@ -1,0 +1,8 @@
+[package]
+name = "supela-union-verifier"
+version = "1.0.0"
+edition = "2021"
+description = "Vérificateur indépendant Rust (#![forbid(unsafe_code)], 0 dépendance) pour Supela-Union-Omega"
+license = "Apache-2.0"
+
+[dependencies]
