@@ -22,7 +22,13 @@ from typing import Any
 
 
 RULE_ID = "BIP-VAL-UNICODE-01"
-RULE_VERSION = "1.1.1"
+RULE_VERSION = "1.2.0"
+HUMAN_RATIFICATION: dict[str, Any] = {
+    "author": "Jean-François Gadbois",
+    "location": "Montréal",
+    "date": "2026-12-22",
+    "operational_approved": True,
+}
 MAX_INPUT_BYTES = 1_048_576  # 1 MiB borne anti-DoS
 
 BIDI_OVERRIDE_CODEPOINTS: frozenset[int] = frozenset(
@@ -112,7 +118,8 @@ class UnicodeValidationReport:
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
             "schema": "supela-bip-val-unicode-report/v1",
-            "status": "CANDIDATE_UNRATIFIED",
+            "status": "HUMAN_VALIDATED_OPERATIONAL",
+            "human_ratification": dict(HUMAN_RATIFICATION),
             "rule_id": self.rule_id,
             "rule_version": self.rule_version,
             "verdict": self.verdict.value,

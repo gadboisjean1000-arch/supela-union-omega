@@ -161,6 +161,9 @@ class BipValUnicodeTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 2)
         payload = json.loads(proc.stdout)
         self.assertEqual(payload["verdict"], "PASS_NFC")
+        self.assertEqual(payload["status"], "HUMAN_VALIDATED_OPERATIONAL")
+        self.assertEqual(payload["human_ratification"]["author"], "Jean-François Gadbois")
+        self.assertTrue(payload["human_ratification"]["operational_approved"])
         self.assertFalse(payload["can_advance_channel"])
         self.assertEqual(len(payload["report_sha256"]), 64)
 
