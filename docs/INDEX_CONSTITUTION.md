@@ -7,6 +7,7 @@ Bijection intégrale vérifiée par `scripts/verify_a12.py` (`0 orphelin, 0 manq
 - `.agents/skills/supela-normative-validation/scripts/verify_candidate.py` — Vérificateur autonome hors-réseau (tests + mutation + Rust + CLI)
 - `.github/workflows/ci.yml` — Workflow CI GitHub Actions (Python 3.12 + Rust stable)
 - `.gitignore` — Exclusions caches Python, artefacts Rust `target/` et journaux locaux
+- `AGENTS.md` — Règle opérationnelle permanente Supela (`fail-closed`, `0$ PMU`, hors-réseau, `BIP-VAL-UNICODE-01`)
 - `CITATION.cff` — Métadonnées de citation académique CFF 1.2.0 (`ORCID 0009-0001-5361-6795`)
 - `LICENSE` — Licence Apache-2.0
 - `MANIFEST_UNION.sha256.json` — Manifeste SHA-256 des fichiers scellés (`bundle_sha256`)
