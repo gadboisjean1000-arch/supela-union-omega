@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import ast
 import json
 import os
@@ -91,34 +92,43 @@ def run_step(
     return proc
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Vérificateur candidat supela-union-omega")
+    parser.add_argument(
+        "--guards-only",
+        action="store_true",
+        help="Exécute uniquement l'audit AST hors-réseau/zéro-secret et le smoke test CLI Unicode",
+    )
+    args = parser.parse_args(argv)
+
     check_offline_and_no_secrets()
 
-    env = os.environ.copy()
-    env["PYTHONPATH"] = str(ROOT)
+    if not args.guards_only:
+        env = os.environ.copy()
+        env["PYTHONPATH"] = str(ROOT)
 
-    run_step(
-        "1. Python Unit & Candidate Tests",
-        [sys.executable, "-m", "unittest", "discover", "-v", "-s", "tests", "-p", "test_*.py"],
-        env=env,
-    )
-    run_step(
-        "2. Mutation Suite (12/12 mutants)",
-        [sys.executable, "scripts/run_mutation_suite.py"],
-        env=env,
-    )
-    run_step(
-        "3. Rust Format Check",
-        ["cargo", "fmt", "--manifest-path", str(CARGO_TOML), "--check"],
-    )
-    run_step(
-        "4. Rust Clippy (-D warnings)",
-        ["cargo", "clippy", "--manifest-path", str(CARGO_TOML), "--all-targets", "--", "-D", "warnings"],
-    )
-    run_step(
-        "5. Rust Unit Tests",
-        ["cargo", "test", "--manifest-path", str(CARGO_TOML), "--all-targets"],
-    )
+        run_step(
+            "1. Python Unit & Candidate Tests",
+            [sys.executable, "-m", "unittest", "discover", "-v", "-s", "tests", "-p", "test_*.py"],
+            env=env,
+        )
+        run_step(
+            "2. Mutation Suite (12/12 mutants)",
+            [sys.executable, "scripts/run_mutation_suite.py"],
+            env=env,
+        )
+        run_step(
+            "3. Rust Format Check",
+            ["cargo", "fmt", "--manifest-path", str(CARGO_TOML), "--check"],
+        )
+        run_step(
+            "4. Rust Clippy (-D warnings)",
+            ["cargo", "clippy", "--manifest-path", str(CARGO_TOML), "--all-targets", "--", "-D", "warnings"],
+        )
+        run_step(
+            "5. Rust Unit Tests",
+            ["cargo", "test", "--manifest-path", str(CARGO_TOML), "--all-targets"],
+        )
 
     cli_proc = run_step(
         "6. BIP-VAL-UNICODE-01 CLI Smoke Verification",
@@ -139,6 +149,7 @@ def main() -> int:
     )
     payload = json.loads(cli_proc.stdout)
     assert payload["verdict"] == "PASS_NFC"
+    assert payload["status"] == "HUMAN_VALIDATED_OPERATIONAL"
     assert payload["can_advance_channel"] is False
     assert len(payload["report_sha256"]) == 64
     print(f"[SKILL] OK | report_sha256={payload['report_sha256']}")
