@@ -1,9 +1,11 @@
-"""Vérificateur automatisé (0 USD PMU) pour la branche candidate supela-union-omega."""
+"""Vérificateur automatisé (0 USD PMU, hors-réseau, sans secret) pour supela-union-omega."""
 
 from __future__ import annotations
 
+import ast
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -11,8 +13,73 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 CARGO_TOML = ROOT / "rust" / "supela-union-verifier" / "Cargo.toml"
 
+ALLOWED_STDLIB_IMPORTS = frozenset(
+    {
+        "__future__",
+        "argparse",
+        "ast",
+        "dataclasses",
+        "enum",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "re",
+        "subprocess",
+        "sys",
+        "typing",
+        "unicodedata",
+        "unittest",
+        "bip_val_unicode",
+    }
+)
+FORBIDDEN_NET_OR_SECRET_RE = re.compile(
+    r"(urllib|requests|httpx|aiohttp|socket|http\.client|ghp_|github_pat_|AKIA|AIza|"
+    r"BEGIN [A-Z ]*PRIVATE KEY|api_key|secret_key|bearer\s+[A-Za-z0-9._-]+|https?://)",
+    re.IGNORECASE,
+)
 
-def run_step(label: str, cmd: list[str], *, env: dict[str, str] | None = None, allow_codes: tuple[int, ...] = (0,)) -> subprocess.CompletedProcess[str]:
+
+def check_offline_and_no_secrets() -> None:
+    """Vérifie par AST et regex que les fichiers candidats restent strictement hors-réseau et sans secret."""
+    print("\n=== 0. Offline AST & Zero-Secret Audit ===")
+    py_targets = (
+        ROOT / "experiments" / "bip_val_unicode.py",
+        ROOT / "tests" / "test_bip_val_unicode_candidate.py",
+        Path(__file__).resolve(),
+    )
+    doc_targets = (
+        ROOT / "experiments" / "BIP-VAL-UNICODE-01.md",
+        Path(__file__).resolve().parents[1] / "SKILL.md",
+    )
+    for path in py_targets:
+        text = path.read_text(encoding="utf-8")
+        if path != Path(__file__).resolve() and FORBIDDEN_NET_OR_SECRET_RE.search(text):
+            raise RuntimeError(f"Forbidden network or secret pattern in {path}")
+        tree = ast.parse(text)
+        mods: set[str] = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                mods.update(alias.name for alias in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                mods.add(node.module)
+        extra = mods - ALLOWED_STDLIB_IMPORTS
+        if extra:
+            raise RuntimeError(f"Disallowed imports in {path}: {sorted(extra)}")
+    for path in doc_targets:
+        text = path.read_text(encoding="utf-8")
+        if FORBIDDEN_NET_OR_SECRET_RE.search(text):
+            raise RuntimeError(f"Forbidden network or secret pattern in {path}")
+    print("[GUARD] OFFLINE_STDLIB_ONLY & ZERO_SECRET_LEAK OK")
+
+
+def run_step(
+    label: str,
+    cmd: list[str],
+    *,
+    env: dict[str, str] | None = None,
+    allow_codes: tuple[int, ...] = (0,),
+) -> subprocess.CompletedProcess[str]:
     print(f"\n=== {label} ===")
     proc = subprocess.run(cmd, cwd=str(ROOT), env=env, capture_output=True, text=True)
     if proc.stdout:
@@ -25,6 +92,8 @@ def run_step(label: str, cmd: list[str], *, env: dict[str, str] | None = None, a
 
 
 def main() -> int:
+    check_offline_and_no_secrets()
+
     env = os.environ.copy()
     env["PYTHONPATH"] = str(ROOT)
 
