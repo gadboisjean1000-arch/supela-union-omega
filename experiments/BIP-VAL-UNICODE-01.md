@@ -1,10 +1,10 @@
 # BIP-VAL-UNICODE-01 — Règle de validation Unicode (Candidat)
 
-**Identifiant :** `BIP-VAL-UNICODE-01`  
-**Version :** `1.1.0`  
-**Statut :** `NORMATIVE-CANDIDATE` (isolé dans `experiments/`, hors canon Supela, sans modification de `supela_union/`)  
-**Auteur et origine humaine :** Jean-François Gadbois  
-**Source normative externe :** Consortium Unicode · UAX #15 (*Unicode Normalization Forms* — NFC : décomposition canonique suivie d'une recomposition canonique).
+- **Identifiant :** `BIP-VAL-UNICODE-01`
+- **Version :** `1.1.1`
+- **Statut :** `NORMATIVE-CANDIDATE` (isolé dans `experiments/`, hors canon Supela, sans modification de `supela_union/`)
+- **Auteur et origine humaine :** Jean-François Gadbois
+- **Source normative externe :** Consortium Unicode · UAX #15 (*Unicode Normalization Forms* — NFC : décomposition canonique suivie d'une recomposition canonique).
 
 > Ce document et le module associé sont isolés à des fins de validation expérimentale et de revue humaine. Ils ne modifient ni le canon Supela ni [`supela_union/canonical.py`](../supela_union/canonical.py).
 
@@ -52,8 +52,8 @@ où $P(a, b)$ représente les contrôles requis de préservation (`V1`, `V2`, `V
 
 ## Clause de transmission
 
-> « Fond intact. Caractères vérifiables. Transmission ouverte. »  
-> La valeur demeure. La provenance se préserve. La relation se vérifie.  
+> « Fond intact. Caractères vérifiables. Transmission ouverte. »
+> La valeur demeure. La provenance se préserve. La relation se vérifie.
 > Chaque génération conserve la liberté de comprendre, de contredire et de faire évoluer.
 
 ## Journal des versions
@@ -62,3 +62,4 @@ où $P(a, b)$ représente les contrôles requis de préservation (`V1`, `V2`, `V
 | :--- | :--- | :--- | :--- |
 | `1.0.0` | `2026-12-22` | Candidat initial | Définition de la règle `BIP-VAL-UNICODE-01`, référence UAX #15 (NFC), contrôles `V1`–`V5`, verdicts (`PASS_IDENTITÉ`, `PASS_NFC`, `DIVERGENT`, `INCONNU`), interdiction de `NFKC`/`NFKD` automatique sur contenu probatoire. |
 | `1.1.0` | `2026-12-22` | Ajout normatif et implémentation isolée | Ajout de la clause de transmission normative, formalisation explicite de la séparation entre équivalence technique et passage au canal suivant, et ajout du validateur Python sans dépendance (`experiments/bip_val_unicode.py`) avec tests unitaires dédiés. |
+| `1.1.1` | `2026-12-22` | Durcissement industriel | Gestion fail-closed des octets UTF-8 invalides (`validate_raw_bytes_pair`), rejet sécuritaire BiDi/NUL/surrogates sans altération des originaux, borne `MAX_INPUT_BYTES` (1 MiB), sortie JSON déterministe avec `report_sha256`, et interface CLI (`--require-channel`). |
