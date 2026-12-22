@@ -14,7 +14,7 @@ Tout assistant ou outil opérant dans ce dépôt doit respecter strictement les 
    - Distinguer `PASS_IDENTITÉ`, `PASS_NFC`, `DIVERGENT` et `INCONNU` (`V3`), exiger une validation sémantique séparée (`V4`) et une provenance explicite (`V5`), et bloquer BiDi overrides, `NUL` et surrogates.
 
 3. **Zéro coût (`0$ PMU`), hors-réseau & zéro secret**
-   - Conserver la posture receive-only / zéro requête sortante (`stdlib` Python + Rust `0-dep`) sans divulgation de secret ni contournement de permission.
+   - Conserver la posture receive-only / zéro requête sortante dans tout le code d'exécution (`stdlib` Python + Rust `0-dep`) sans divulgation de secret ni contournement de permission (l'infrastructure CI hébergée GitHub Actions pour checkout/toolchains est explicitement exemptée).
 
 4. **Vérification automatique avant tout rapport**
-   - Exécuter `python3 .agents/skills/supela-normative-validation/scripts/verify_candidate.py` et `python3 scripts/verify_all.py` avant toute fusion vers `main`.
+   - Exécuter la commande unique sans doublon `python3 scripts/verify_all.py && python3 .agents/skills/supela-normative-validation/scripts/verify_candidate.py --guards-only` avant toute fusion vers `main`.

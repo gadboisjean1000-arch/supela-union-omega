@@ -208,6 +208,14 @@ def verify(root: Path) -> int:
         print(f"[VERIFY] REGISTRY {detail}", file=sys.stderr)
         return int(code)
 
+    latest_entry = _read_registry_lines(reg_path)[-1]
+    if latest_entry.get("bundle_sha256") != recorded.get("bundle_sha256"):
+        print(
+            "[VERIFY] DIGEST_DIVERGENT: latest registry entry bundle_sha256 does not match manifest",
+            file=sys.stderr,
+        )
+        return int(ProbeStatus.DIGEST_DIVERGENT)
+
     print(
         f"[VERIFY] CONCORDANT | files={len(rec_files)} | "
         f"bundle_sha256={recorded['bundle_sha256']} | registry_entries={count}"
