@@ -14,6 +14,7 @@ Bijection intégrale vérifiée par `scripts/verify_a12.py` (`0 orphelin, 0 manq
 - `README.md` — Présentation de l'architecture unifiée, des principes et de la reproduction
 - `SECURITY.md` — Politique de divulgation privée et limites honnêtes
 - `VERIFICATION_REPORT.md` — Rapport d'exécution observé et tableau `état_déclaré / état_observé / état_prouvé / décision`
+- `docs/AXIOME_UNION_COMPARAISON.md` — Axiome de l'union et de la comparaison (publication documentaire, Jean-François Gadbois)
 - `docs/INDEX_CONSTITUTION.md` — Présent registre de bijection A12
 - `docs/MATRICE_CONFORMITE_P01_P12.csv` — Matrice préparatoire P01–P12 (ISO/IEC 27001 / 42001 / IEC 62443) au format CSV
 - `docs/MATRICE_CONFORMITE_P01_P12.md` — Matrice préparatoire P01–P12 (ISO/IEC 27001 / 42001 / IEC 62443) au format Markdown

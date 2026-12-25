@@ -1,7 +1,7 @@
 {
-  "bundle_sha256": "1ebe4db79e0eac184507cad774b8e952d3d34f044ce55cfeb582376c16d3b484",
+  "bundle_sha256": "8b8aa91aacbb671f14126d49952a711120d0595aa9e06d79fd16c9d2bbc2d209",
   "canonical_date": "2026-12-18",
-  "file_count": 47,
+  "file_count": 48,
   "files": {
     ".agents/skills/supela-normative-validation/SKILL.md": "0b930905458ed64bbc23132b524d2d9b6607182e8e96ee5fe5029165ca562615",
     ".agents/skills/supela-normative-validation/scripts/verify_candidate.py": "e64337f43c055f42b7e08764e086ac51e034524dd9723ea20cb565798b6b26fe",
@@ -12,7 +12,8 @@
     "LICENSE": "c33bab0efd6c3c5ae77ffd70afdc04e8fb31582342a9c3d511eeff0f5b9b22ac",
     "README.md": "bac4e48967f6923a90b0d1dce2fcaa1b4b395bf0f1a61d0d1d8952a33796369b",
     "SECURITY.md": "ff068060bddb59dae3c449d693cf5825fb10eef9e84f4932ff67406ea3515bcf",
-    "docs/INDEX_CONSTITUTION.md": "a2765c831f20d1b1dbb853a11a23b5a3649d60eedcf64c9afbb8ec7e6ebd33fa",
+    "docs/AXIOME_UNION_COMPARAISON.md": "b5ef994384ed182b8daaa3c879af4a271a0dfa74d575bbf32a14cdec9abc8367",
+    "docs/INDEX_CONSTITUTION.md": "5f0f1c51bd2570f7c23f816b721f56d8c5843aa7ce090b48145345a91efc7cc9",
     "docs/MATRICE_CONFORMITE_P01_P12.csv": "26b49eecd72ea9afb7700be41160d0dc2ecc99e6c10627bbc8f5c431a39f87a7",
     "docs/MATRICE_CONFORMITE_P01_P12.md": "2c83ceace8a73a5a27f112600a48274072b0524646412e42098281a7d273429d",
     "experiments/BIP-VAL-UNICODE-01.md": "f29712534359d5b3fb5e4f1e0c49ec62e8262aed26e9b916c8f9e3b6c94ef332",
