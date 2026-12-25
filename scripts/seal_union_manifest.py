@@ -114,6 +114,7 @@ def seal(root: Path) -> int:
     snap_path.write_text(
         json.dumps(snapshot, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
 
     manifest = compute_manifest_dict(root)
@@ -121,6 +122,7 @@ def seal(root: Path) -> int:
     manifest_path.write_text(
         json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
 
     bundle_sha256 = str(manifest["bundle_sha256"])
